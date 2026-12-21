@@ -1,0 +1,6 @@
+{
+  "name": "Vaidya",
+  "description": "Duolingo-style offline-first clinical Marathi learning app for medical interns and MBBS students in Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
