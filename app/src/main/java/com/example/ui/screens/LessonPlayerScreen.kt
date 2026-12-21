@@ -46,8 +46,6 @@ import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.SlowMotionVideo
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -64,11 +62,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.audio.AudioPlaybackState
 import com.example.data.local.PhraseReviewEntity
 import com.example.data.model.ClinicalPhrase
 import com.example.data.model.LessonStep
-import com.example.ui.components.AudioWaveBars
 import com.example.ui.components.ChunkyButton
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.ConfettiOverlay
@@ -84,10 +80,8 @@ import com.example.ui.viewmodel.LessonSessionState
 fun LessonPlayerScreen(
     session: LessonSessionState,
     showTransliteration: Boolean,
-    audioState: AudioPlaybackState,
     phraseReviews: Map<String, PhraseReviewEntity>,
     onClose: () -> Unit,
-    onPlayAudio: (phraseId: String, marathi: String, slow: Boolean) -> Unit,
     onToggleBookmark: (String) -> Unit,
     onSelectListenOption: (String) -> Unit,
     onToggleWordToken: (Int) -> Unit,
@@ -185,17 +179,14 @@ fun LessonPlayerScreen(
                             is LessonStep.LearnPhrase -> LearnPhraseStep(
                                 step = current,
                                 showTransliteration = showTransliteration,
-                                audioState = audioState,
                                 isBookmarked = phraseReviews[current.phrase.id]?.bookmarked == true,
-                                onPlayAudio = onPlayAudio,
                                 onToggleBookmark = onToggleBookmark,
                             )
-                            is LessonStep.ListenMatch -> ListenMatchStep(
+                            is LessonStep.MeaningMatch -> MeaningMatchStep(
                                 step = current,
                                 selectedId = session.selectedOptionId,
+                                showTransliteration = showTransliteration,
                                 showFeedback = session.showFeedbackBanner,
-                                audioState = audioState,
-                                onPlayAudio = onPlayAudio,
                                 onSelect = onSelectListenOption,
                             )
                             is LessonStep.BuildPhrase -> BuildPhraseStep(
@@ -209,8 +200,6 @@ fun LessonPlayerScreen(
                                 selectedId = session.selectedOptionId,
                                 showTransliteration = showTransliteration,
                                 showFeedback = session.showFeedbackBanner,
-                                audioState = audioState,
-                                onPlayAudio = onPlayAudio,
                                 onSelect = onSelectListenOption,
                             )
                             is LessonStep.SummaryReward -> SummaryRewardStep(current)
@@ -297,7 +286,7 @@ fun LessonPlayerScreen(
                         onClick = onContinue,
                         testTag = "lesson_got_it_button",
                     )
-                    is LessonStep.ListenMatch -> ChunkyButton(
+                    is LessonStep.MeaningMatch -> ChunkyButton(
                         text = "CHECK",
                         enabled = session.selectedOptionId != null,
                         onClick = onCheckListen,
@@ -386,14 +375,10 @@ private fun ContextIntroStep(step: LessonStep.ContextIntro) {
 private fun LearnPhraseStep(
     step: LessonStep.LearnPhrase,
     showTransliteration: Boolean,
-    audioState: AudioPlaybackState,
     isBookmarked: Boolean,
-    onPlayAudio: (String, String, Boolean) -> Unit,
     onToggleBookmark: (String) -> Unit,
 ) {
     val phrase = step.phrase
-    val isPlayingNormal = audioState.isPlaying && audioState.activePhraseId == phrase.id && !audioState.isSlow
-    val isPlayingSlow = audioState.isPlaying && audioState.activePhraseId == phrase.id && audioState.isSlow
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -453,23 +438,6 @@ private fun LearnPhraseStep(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                AudioPillButton(
-                    label = "Listen",
-                    isPlaying = isPlayingNormal,
-                    isSlow = false,
-                    onClick = { onPlayAudio(phrase.id, phrase.marathi, false) },
-                    modifier = Modifier.weight(1f),
-                )
-                AudioPillButton(
-                    label = "Slow",
-                    isPlaying = isPlayingSlow,
-                    isSlow = true,
-                    onClick = { onPlayAudio(phrase.id, phrase.marathi, true) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
         }
 
         if (phrase.patientReplies.isNotEmpty()) {
@@ -513,13 +481,6 @@ private fun LearnPhraseStep(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    IconButton(onClick = { onPlayAudio("${phrase.id}_reply", reply.marathi, false) }) {
-                        Icon(
-                            imageVector = Icons.Rounded.VolumeUp,
-                            contentDescription = "Play patient reply",
-                            tint = VaidyaTheme.colors.violet,
-                        )
-                    }
                 }
             }
         }
@@ -550,26 +511,24 @@ private fun LearnPhraseStep(
 }
 
 @Composable
-private fun ListenMatchStep(
-    step: LessonStep.ListenMatch,
+private fun MeaningMatchStep(
+    step: LessonStep.MeaningMatch,
     selectedId: String?,
+    showTransliteration: Boolean,
     showFeedback: Boolean,
-    audioState: AudioPlaybackState,
-    onPlayAudio: (String, String, Boolean) -> Unit,
     onSelect: (String) -> Unit,
 ) {
     val phrase = step.phrase
-    val isPlaying = audioState.isPlaying && audioState.activePhraseId == phrase.id
 
     Column(modifier = Modifier.fillMaxWidth()) {
         VaidyaBadge(
-            text = "LISTEN & RECOGNISE",
+            text = "RECOGNISE THE PHRASE",
             backgroundColor = VaidyaTheme.colors.skyTint,
             contentColor = VaidyaTheme.colors.skyLip,
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            text = "What is the doctor saying?",
+            text = "What does this mean?",
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -579,38 +538,30 @@ private fun ListenMatchStep(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            VaidyaMascot(mood = MascotMood.LISTENING, size = 76.dp)
-            AudioPillButton(
-                label = "Tap to hear",
-                isPlaying = isPlaying && !audioState.isSlow,
-                isSlow = false,
-                onClick = { onPlayAudio(phrase.id, phrase.marathi, false) },
+            VaidyaMascot(mood = MascotMood.THINKING, size = 76.dp)
+            ChunkyCard(
+                cornerRadius = 20.dp,
+                lipDepth = 3.dp,
                 modifier = Modifier.weight(1f),
-            )
-            Surface(
-                modifier = Modifier
-                    .size(54.dp)
-                    .clickable { onPlayAudio(phrase.id, phrase.marathi, true) },
-                shape = RoundedCornerShape(16.dp),
-                color = VaidyaTheme.colors.skyTint,
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Rounded.SlowMotionVideo,
-                        contentDescription = "Slow playback",
-                        tint = VaidyaTheme.colors.skyLip,
+                Text(
+                    text = phrase.marathi,
+                    fontFamily = DevanagariFontFamily,
+                    fontSize = 22.sp,
+                    lineHeight = 30.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                if (showTransliteration) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = phrase.transliteration,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = VaidyaTheme.colors.skyLip,
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
-        }
-
-        if (!audioState.marathiVoiceAvailable) {
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = "Read aloud cue: ${phrase.transliteration}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
 
         Spacer(Modifier.height(22.dp))
@@ -767,8 +718,6 @@ private fun DialogueStep(
     selectedId: String?,
     showTransliteration: Boolean,
     showFeedback: Boolean,
-    audioState: AudioPlaybackState,
-    onPlayAudio: (String, String, Boolean) -> Unit,
     onSelect: (String) -> Unit,
 ) {
     val dialogue = step.dialogue
@@ -823,17 +772,6 @@ private fun DialogueStep(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                }
-                IconButton(onClick = { onPlayAudio("dlg_patient", dialogue.patientLineMarathi, false) }) {
-                    if (audioState.isPlaying && audioState.activePhraseId == "dlg_patient") {
-                        AudioWaveBars(isPlaying = true, color = VaidyaTheme.colors.violet)
-                    } else {
-                        Icon(
-                            imageVector = Icons.Rounded.VolumeUp,
-                            contentDescription = "Play patient audio",
-                            tint = VaidyaTheme.colors.violet,
-                        )
-                    }
                 }
             }
         }
@@ -998,41 +936,4 @@ private fun RewardStatBox(
             }
         }
     }
-}
-
-@Composable
-fun AudioPillButton(
-    label: String,
-    isPlaying: Boolean,
-    isSlow: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val bg = if (isSlow) VaidyaTheme.colors.skyTint else VaidyaTheme.colors.sky
-    val lip = if (isSlow) VaidyaTheme.colors.sky.copy(alpha = 0.35f) else VaidyaTheme.colors.skyLip
-    val fg = if (isSlow) VaidyaTheme.colors.skyLip else Color.White
-
-    ChunkyButton(
-        text = label,
-        onClick = onClick,
-        containerColor = bg,
-        lipColor = lip,
-        contentColor = fg,
-        height = 48.dp,
-        lipDepth = 3.dp,
-        cornerRadius = 15.dp,
-        modifier = modifier,
-        leadingIcon = {
-            if (isPlaying) {
-                AudioWaveBars(isPlaying = true, color = fg)
-            } else {
-                Icon(
-                    imageVector = if (isSlow) Icons.Rounded.SlowMotionVideo else Icons.Rounded.VolumeUp,
-                    contentDescription = null,
-                    tint = fg,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        },
-    )
 }
