@@ -46,7 +46,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.audio.AudioPlaybackState
 import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.PhraseReviewEntity
 import com.example.ui.components.AppFooter
@@ -64,13 +63,13 @@ fun ReviewScreen(
     phraseReviews: Map<String, PhraseReviewEntity>,
     todayEpochDay: Long,
     showTransliteration: Boolean,
-    audioState: AudioPlaybackState,
-    onPlayAudio: (String, String, Boolean) -> Unit,
     onRecordReview: (String, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Build spaced repetition deck: due phrases first, then bookmarked, then fallback starter practice
-    val deck = remember(phraseReviews, todayEpochDay) {
+    // The deck is built once per session. Recording a review writes to the database, and rebuilding
+    // the list from that write used to reorder cards under the learner and silently skip phrases.
+    var deckSession by remember { mutableIntStateOf(0) }
+    val deck = remember(deckSession) {
         val dueIds = phraseReviews.values
             .filter { it.nextReviewEpochDay <= todayEpochDay }
             .sortedBy { it.easeLevel }
@@ -151,6 +150,7 @@ fun ReviewScreen(
                     masteredCount = 0
                     revealed = false
                     sessionDone = false
+                    deckSession += 1
                 },
                 leadingIcon = {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -297,26 +297,6 @@ fun ReviewScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center,
                             )
-                            Spacer(Modifier.height(18.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                AudioPillButton(
-                                    label = "Listen",
-                                    isPlaying = audioState.isPlaying && audioState.activePhraseId == currentPhrase.id && !audioState.isSlow,
-                                    isSlow = false,
-                                    onClick = { onPlayAudio(currentPhrase.id, currentPhrase.marathi, false) },
-                                    modifier = Modifier.weight(1f),
-                                )
-                                AudioPillButton(
-                                    label = "Slow",
-                                    isPlaying = audioState.isPlaying && audioState.activePhraseId == currentPhrase.id && audioState.isSlow,
-                                    isSlow = true,
-                                    onClick = { onPlayAudio(currentPhrase.id, currentPhrase.marathi, true) },
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
                         }
                     }
                 }
@@ -329,7 +309,6 @@ fun ReviewScreen(
                     text = "REVEAL ANSWER",
                     onClick = {
                         revealed = true
-                        onPlayAudio(currentPhrase.id, currentPhrase.marathi, false)
                     },
                     containerColor = VaidyaTheme.colors.sky,
                     lipColor = VaidyaTheme.colors.skyLip,
