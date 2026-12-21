@@ -77,7 +77,7 @@ data class CurriculumStage(
 sealed interface LessonStep {
     data class ContextIntro(val lesson: Lesson) : LessonStep
     data class LearnPhrase(val phrase: ClinicalPhrase, val index: Int, val total: Int) : LessonStep
-    data class ListenMatch(
+    data class MeaningMatch(
         val phrase: ClinicalPhrase,
         val options: List<ClinicalPhrase>,
     ) : LessonStep
