@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.curriculum.VaidyaCurriculum
 import com.example.ui.components.AppFooter
 import com.example.ui.components.ChunkyButton
 import com.example.ui.components.ChunkyCard
@@ -426,7 +427,7 @@ fun OnboardingScreen(
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    text = "Track: $proficiency • 80 clinical phrases • 23 interactive lessons • 100% offline.",
+                                    text = "Track: $proficiency • ${VaidyaCurriculum.allPhrases.size} clinical phrases • ${VaidyaCurriculum.allLessons.size} interactive lessons • 100% offline.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
