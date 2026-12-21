@@ -96,7 +96,6 @@ fun VaidyaRootApp(viewModel: VaidyaViewModel) {
     val stats by viewModel.userStats.collectAsStateWithLifecycle()
     val progressMap by viewModel.lessonProgress.collectAsStateWithLifecycle()
     val phraseReviews by viewModel.phraseReviews.collectAsStateWithLifecycle()
-    val audioState by viewModel.audioState.collectAsStateWithLifecycle()
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
     val activeLesson by viewModel.activeLesson.collectAsStateWithLifecycle()
 
@@ -139,10 +138,8 @@ fun VaidyaRootApp(viewModel: VaidyaViewModel) {
                 LessonPlayerScreen(
                     session = session,
                     showTransliteration = stats.showTransliteration,
-                    audioState = audioState,
                     phraseReviews = phraseReviews,
                     onClose = { viewModel.closeLesson() },
-                    onPlayAudio = { id, text, slow -> viewModel.speak(id, text, slow) },
                     onToggleBookmark = { viewModel.toggleBookmark(it) },
                     onSelectListenOption = { viewModel.selectListenOption(it) },
                     onToggleWordToken = { viewModel.toggleWordToken(it) },
@@ -207,7 +204,6 @@ fun VaidyaRootApp(viewModel: VaidyaViewModel) {
                                     phraseReviews = phraseReviews,
                                     dueReviewCount = dueReviewCount,
                                     todayEpochDay = todayEpochDay,
-                                    audioState = audioState,
                                     searchQuery = searchQuery,
                                     selectedCategory = selectedCategory,
                                     onlySavedFilter = onlySavedFilter,
@@ -268,7 +264,6 @@ fun VaidyaRootApp(viewModel: VaidyaViewModel) {
                                 phraseReviews = phraseReviews,
                                 dueReviewCount = dueReviewCount,
                                 todayEpochDay = todayEpochDay,
-                                audioState = audioState,
                                 searchQuery = searchQuery,
                                 selectedCategory = selectedCategory,
                                 onlySavedFilter = onlySavedFilter,
@@ -291,7 +286,6 @@ private fun TabScreenHost(
     phraseReviews: Map<String, com.example.data.local.PhraseReviewEntity>,
     dueReviewCount: Int,
     todayEpochDay: Long,
-    audioState: com.example.audio.AudioPlaybackState,
     searchQuery: String,
     selectedCategory: com.example.data.model.PhraseCategory?,
     onlySavedFilter: Boolean,
@@ -317,19 +311,15 @@ private fun TabScreenHost(
                 onlySaved = onlySavedFilter,
                 showTransliteration = stats.showTransliteration,
                 phraseReviews = phraseReviews,
-                audioState = audioState,
                 onSearchChange = { viewModel.updateSearchQuery(it) },
                 onSelectCategory = { viewModel.selectCategory(it) },
                 onSelectSavedOnly = { viewModel.selectSavedOnly() },
-                onPlayAudio = { id, text, slow -> viewModel.speak(id, text, slow) },
                 onToggleBookmark = { viewModel.toggleBookmark(it) },
             )
             AppTab.REVIEW -> ReviewScreen(
                 phraseReviews = phraseReviews,
                 todayEpochDay = todayEpochDay,
                 showTransliteration = stats.showTransliteration,
-                audioState = audioState,
-                onPlayAudio = { id, text, slow -> viewModel.speak(id, text, slow) },
                 onRecordReview = { id, knew -> viewModel.recordFlashcardReview(id, knew) },
             )
             AppTab.PROFILE -> ProfileScreen(
