@@ -181,8 +181,8 @@ val phrasesStage3Gaps: List<ClinicalPhrase> = listOf(
         stageId = 3,
         category = PhraseCategory.HISTORY,
         clinicalIntent = "Characterise the allergic reaction",
-        marathi = "मग काय होतं — खाज, श्वास लागणं की काही और?",
-        transliteration = "Mag kaay hotam — khaaj, shvaas laagnam kee kaahii aur?",
+        marathi = "मग काय होतं , खाज, श्वास लागणं की काही और?",
+        transliteration = "Mag kaay hotam , khaaj, shvaas laagnam kee kaahii aur?",
         english = "What happens then, itching, breathing trouble, or something else?",
         patientReplies = listOf(
             PatientReply("अंग खाजतं आणि श्वास गरगरतो.", "Ang khaajatam aani shvaas gargarato.", "I itch and my breathing gets wheezy."),
