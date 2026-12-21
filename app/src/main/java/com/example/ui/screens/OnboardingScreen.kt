@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.components.AppFooter
 import com.example.ui.components.ChunkyButton
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.GlossyProgressBar
@@ -432,7 +433,9 @@ fun OnboardingScreen(
                             }
                         }
                     }
-                    Spacer(Modifier.height(100.dp))
+                    Spacer(Modifier.height(40.dp))
+                    AppFooter(modifier = Modifier.padding(horizontal = 2.dp))
+                    Spacer(Modifier.height(84.dp))
                 }
             }
         }
