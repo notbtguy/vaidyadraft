@@ -54,6 +54,7 @@ import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.PhraseReviewEntity
 import com.example.data.local.UserStatsEntity
+import com.example.ui.components.AppFooter
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.MascotMood
 import com.example.ui.components.VaidyaBadge
@@ -321,7 +322,9 @@ fun ProfileScreen(
                 fontWeight = FontWeight.Bold,
             )
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(6.dp))
+        AppFooter()
+        Spacer(Modifier.height(10.dp))
     }
 
     if (showEditDialog) {
