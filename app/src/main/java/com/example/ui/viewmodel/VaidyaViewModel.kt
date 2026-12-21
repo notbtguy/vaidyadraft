@@ -3,8 +3,6 @@ package com.example.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.audio.AudioPlaybackState
-import com.example.audio.MarathiAudioManager
 import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.LessonProgressEntity
 import com.example.data.local.PhraseReviewEntity
@@ -51,7 +49,6 @@ data class LessonSessionState(
 class VaidyaViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = VaidyaRepository(VaidyaDatabase.getInstance(application).vaidyaDao())
-    private val audioManager = MarathiAudioManager(application)
 
     val userStats: StateFlow<UserStatsEntity> = repository.userStatsFlow.stateIn(
         scope = viewModelScope,
@@ -73,7 +70,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
             initialValue = emptyMap(),
         )
 
-    val audioState: StateFlow<AudioPlaybackState> = audioManager.state
 
     private val _selectedTab = MutableStateFlow(AppTab.LEARN)
     val selectedTab: StateFlow<AppTab> = _selectedTab.asStateFlow()
@@ -98,7 +94,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun selectTab(tab: AppTab) {
-        audioManager.stop()
         _selectedTab.value = tab
     }
 
@@ -114,10 +109,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
     fun selectSavedOnly() {
         _selectedCategory.value = null
         _onlySavedFilter.value = true
-    }
-
-    fun speak(phraseId: String, marathiText: String, slow: Boolean = false) {
-        audioManager.speak(phraseId, marathiText, slow)
     }
 
     fun toggleBookmark(phraseId: String) {
@@ -180,7 +171,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
     fun currentEpochDay(): Long = repository.currentEpochDay()
 
     fun startLesson(lesson: Lesson) {
-        audioManager.stop()
         val phrases = VaidyaCurriculum.getPhrasesForLesson(lesson)
         if (phrases.isEmpty()) return
 
@@ -192,10 +182,10 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
             steps += LessonStep.LearnPhrase(phrase, idx + 1, phrases.size)
         }
         // 3. Listen & recognise
-        val listenTarget = phrases.first()
-        steps += LessonStep.ListenMatch(
-            phrase = listenTarget,
-            options = VaidyaCurriculum.buildListenOptions(listenTarget),
+        val recogniseTarget = phrases.first()
+        steps += LessonStep.MeaningMatch(
+            phrase = recogniseTarget,
+            options = VaidyaCurriculum.buildMeaningOptions(recogniseTarget),
         )
         // 4. Build or recall (arrange word tokens)
         val buildTarget = if (phrases.size >= 2) phrases[1] else phrases.first()
@@ -222,7 +212,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun closeLesson() {
-        audioManager.stop()
         _activeLesson.value = null
     }
 
@@ -246,7 +235,7 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun checkListenAnswer() {
         val session = _activeLesson.value ?: return
-        val step = session.currentStep as? LessonStep.ListenMatch ?: return
+        val step = session.currentStep as? LessonStep.MeaningMatch ?: return
         val picked = session.selectedOptionId ?: return
         val isCorrect = picked == step.phrase.id
 
@@ -306,7 +295,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun advanceLessonStep() {
-        audioManager.stop()
         val session = _activeLesson.value ?: return
         val nextIndex = session.currentIndex + 1
 
@@ -356,15 +344,6 @@ class VaidyaViewModel(application: Application) : AndroidViewModel(application) 
                 selectedOptionId = null,
                 selectedWordTokens = emptyList(),
             )
-            // Auto-speak audio when landing on a Listen & Match or Learn phrase card
-            if (nextStep is LessonStep.ListenMatch) {
-                audioManager.speak(nextStep.phrase.id, nextStep.phrase.marathi, slow = false)
-            }
         }
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        audioManager.release()
     }
 }
