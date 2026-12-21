@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import com.example.audio.AudioPlaybackState
 import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.PhraseReviewEntity
+import com.example.ui.components.AppFooter
 import com.example.ui.components.ChunkyButton
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.GlossyProgressBar
@@ -400,5 +401,7 @@ fun ReviewScreen(
                 }
             }
         }
+
+        AppFooter()
     }
 }
