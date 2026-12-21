@@ -81,6 +81,7 @@ import com.example.data.local.LessonProgressEntity
 import com.example.data.local.UserStatsEntity
 import com.example.data.model.CurriculumStage
 import com.example.data.model.Lesson
+import com.example.ui.components.AppFooter
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.GlossyProgressBar
 import com.example.ui.components.MascotMood
@@ -381,6 +382,10 @@ fun LearnPathScreen(
                 )
             }
             Spacer(Modifier.height(18.dp))
+        }
+
+        item(key = "app_footer") {
+            AppFooter()
         }
     }
 }
