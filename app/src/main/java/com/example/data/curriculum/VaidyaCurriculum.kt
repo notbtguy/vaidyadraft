@@ -10,7 +10,8 @@ object VaidyaCurriculum {
 
     val allPhrases: List<ClinicalPhrase> =
         phrasesStage1To2 + phrasesStage3To6 + phrasesExtendedClinical +
-            phrasesStage1To2Gaps + phrasesStage3Gaps + phrasesStage4To6Gaps
+            phrasesStage1To2Gaps + phrasesStage3Gaps +
+            phrasesStage4Gaps + phrasesStage5Gaps + phrasesStage6Gaps
 
     private val phraseById: Map<String, ClinicalPhrase> = allPhrases.associateBy { it.id }
 
