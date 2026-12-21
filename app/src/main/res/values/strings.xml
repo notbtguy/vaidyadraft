@@ -7,8 +7,6 @@
     <string name="nav_profile">Profile</string>
     <string name="cd_back">Go back</string>
     <string name="cd_close">Close lesson</string>
-    <string name="cd_listen_normal">Play Marathi pronunciation</string>
-    <string name="cd_listen_slow">Play slow Marathi pronunciation</string>
     <string name="cd_bookmark">Toggle bookmark</string>
     <string name="cd_streak">Daily streak</string>
     <string name="cd_xp">Experience points</string>
@@ -19,3 +17,4 @@
     <string name="offline_badge">100% Offline</string>
     <string name="disclaimer_clinical">Vaidya trains communication phrasing only — always follow supervising clinician guidance.</string>
 </resources>
+
