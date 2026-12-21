@@ -157,8 +157,8 @@ val stage3ExtraLessons: List<Lesson> = listOf(
             options = listOf(
                 DialogueOption(
                     phraseId = "p_allergy_what_happened",
-                    marathi = "मग काय होतं — खाज, श्वास लागणं की काही और?",
-                    transliteration = "Mag kaay hotam — khaaj, shvaas laagnam kee kaahii aur?",
+                    marathi = "मग काय होतं , खाज, श्वास लागणं की काही और?",
+                    transliteration = "Mag kaay hotam , khaaj, shvaas laagnam kee kaahii aur?",
                     english = "What happens then, itching, breathing trouble, or something else?",
                     isBest = true,
                     feedback = "A described reaction is information. A bare 'allergy' is not.",
