@@ -63,7 +63,7 @@ val PhrasesStage6Gaps: List<ClinicalPhrase> = listOf(
         english = "When did the fever start and what came with it?",
         patientReplies = listOf(
             PatientReply("तीन दिवसांपूर्वी, सोबत अंगदुखी आणि खोकला.", "Teen divsaanpoorvee, sobat angdukhee aani khoklaa.", "Three days ago, with body ache and cough."),
-        ],
+        ),
         usageNote = "One question gets onset and the cluster. Fever with cough, fever with rash and fever with jaundice are three different problems.",
         wordBankDistractors = listOf("काल", "आज", "उद्या"),
     ),
