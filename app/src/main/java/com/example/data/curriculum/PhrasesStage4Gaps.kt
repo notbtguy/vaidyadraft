@@ -7,7 +7,7 @@ import com.example.data.model.PhraseCategory
 /**
  * Stage 4 lessons 27-30, 33 and 34 from the curriculum PDF.
  */
-val PhrasesStage4Gaps: List<ClinicalPhrase> = listOf(
+val phrasesStage4Gaps: List<ClinicalPhrase> = listOf(
     // --- LESSON 27: GENERAL EXAMINATION ---
     ClinicalPhrase(
         id = "p_exam_sit_then_stand",
