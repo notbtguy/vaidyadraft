@@ -7,7 +7,7 @@ import com.example.data.model.PhraseCategory
 /**
  * Stage 6 lessons 41-44 and 48 from the curriculum PDF.
  */
-val PhrasesStage6Gaps: List<ClinicalPhrase> = listOf(
+val phrasesStage6Gaps: List<ClinicalPhrase> = listOf(
     // --- LESSON 41: BASIC OPD CASE ---
     ClinicalPhrase(
         id = "p_opd_greet_name_age",
