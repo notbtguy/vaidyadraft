@@ -281,53 +281,6 @@ fun GlossyProgressBar(
     }
 }
 
-/**
- * Animated equalizer wave bars used on Marathi audio buttons while speaking.
- */
-@Composable
-fun AudioWaveBars(
-    isPlaying: Boolean,
-    color: Color = Color.White,
-    modifier: Modifier = Modifier,
-) {
-    val infinite = rememberInfiniteTransition(label = "audio_wave")
-    val bar1 by infinite.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 1.0f,
-        animationSpec = infiniteRepeatable(tween(340, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bar1",
-    )
-    val bar2 by infinite.animateFloat(
-        initialValue = 0.95f,
-        targetValue = 0.30f,
-        animationSpec = infiniteRepeatable(tween(290, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bar2",
-    )
-    val bar3 by infinite.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 0.92f,
-        animationSpec = infiniteRepeatable(tween(380, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bar3",
-    )
-
-    Row(
-        modifier = modifier.height(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val heights = if (isPlaying) listOf(bar1, bar2, bar3) else listOf(0.42f, 0.85f, 0.58f)
-        heights.forEach { frac ->
-            Box(
-                modifier = Modifier
-                    .width(3.dp)
-                    .fillMaxHeight(frac)
-                    .clip(CircleShape)
-                    .background(color),
-            )
-        }
-    }
-}
-
 private data class ConfettiPiece(
     val startX: Float,
     val angle: Float,
