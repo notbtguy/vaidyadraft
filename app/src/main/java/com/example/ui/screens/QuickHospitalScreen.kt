@@ -58,13 +58,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.audio.AudioPlaybackState
 import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.PhraseReviewEntity
 import com.example.data.model.ClinicalPhrase
 import com.example.data.model.PhraseCategory
 import com.example.ui.components.AppFooter
-import com.example.ui.components.AudioWaveBars
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.VaidyaBadge
 import com.example.ui.theme.DevanagariFontFamily
@@ -77,11 +75,9 @@ fun QuickHospitalScreen(
     onlySaved: Boolean,
     showTransliteration: Boolean,
     phraseReviews: Map<String, PhraseReviewEntity>,
-    audioState: AudioPlaybackState,
     onSearchChange: (String) -> Unit,
     onSelectCategory: (PhraseCategory?) -> Unit,
     onSelectSavedOnly: () -> Unit,
-    onPlayAudio: (String, String, Boolean) -> Unit,
     onToggleBookmark: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -128,7 +124,7 @@ fun QuickHospitalScreen(
                         fontWeight = FontWeight.ExtraBold,
                     )
                     Text(
-                        text = "Tap any phrase for instant audio & patient replies",
+                        text = "Tap any phrase for patient replies & usage notes",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -288,13 +284,9 @@ fun QuickHospitalScreen(
                         expanded = expandedPhraseId == phrase.id,
                         showTransliteration = showTransliteration,
                         isBookmarked = phraseReviews[phrase.id]?.bookmarked == true,
-                        isPlayingNormal = audioState.isPlaying && audioState.activePhraseId == phrase.id && !audioState.isSlow,
-                        isPlayingSlow = audioState.isPlaying && audioState.activePhraseId == phrase.id && audioState.isSlow,
                         onToggleExpand = {
                             expandedPhraseId = if (expandedPhraseId == phrase.id) null else phrase.id
                         },
-                        onPlayAudio = { slow -> onPlayAudio(phrase.id, phrase.marathi, slow) },
-                        onPlayReply = { idx, text -> onPlayAudio("${phrase.id}_r$idx", text, false) },
                         onToggleBookmark = { onToggleBookmark(phrase.id) },
                     )
                 }
@@ -311,11 +303,7 @@ private fun QuickPhraseCard(
     expanded: Boolean,
     showTransliteration: Boolean,
     isBookmarked: Boolean,
-    isPlayingNormal: Boolean,
-    isPlayingSlow: Boolean,
     onToggleExpand: () -> Unit,
-    onPlayAudio: (Boolean) -> Unit,
-    onPlayReply: (Int, String) -> Unit,
     onToggleBookmark: () -> Unit,
 ) {
     ChunkyCard(
@@ -367,17 +355,6 @@ private fun QuickPhraseCard(
                         tint = if (isBookmarked) VaidyaTheme.colors.gold else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                IconButton(onClick = { onPlayAudio(false) }) {
-                    if (isPlayingNormal) {
-                        AudioWaveBars(isPlaying = true, color = MaterialTheme.colorScheme.primary)
-                    } else {
-                        Icon(
-                            imageVector = Icons.Rounded.VolumeUp,
-                            contentDescription = "Play Marathi pronunciation",
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
             }
         }
 
@@ -388,23 +365,6 @@ private fun QuickPhraseCard(
             exit = shrinkVertically() + fadeOut(),
         ) {
             Column(modifier = Modifier.padding(top = 12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    AudioPillButton(
-                        label = "Normal",
-                        isPlaying = isPlayingNormal,
-                        isSlow = false,
-                        onClick = { onPlayAudio(false) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    AudioPillButton(
-                        label = "Slow",
-                        isPlaying = isPlayingSlow,
-                        isSlow = true,
-                        onClick = { onPlayAudio(true) },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-
                 if (phrase.patientReplies.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     Text(
@@ -418,8 +378,7 @@ private fun QuickPhraseCard(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 6.dp)
-                                .clickable { onPlayReply(idx, reply.marathi) },
+                                .padding(bottom = 6.dp),
                             shape = RoundedCornerShape(14.dp),
                             color = VaidyaTheme.colors.violetTint,
                             border = BorderStroke(1.dp, VaidyaTheme.colors.violet.copy(alpha = 0.2f)),
@@ -442,12 +401,6 @@ private fun QuickPhraseCard(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
-                                Icon(
-                                    imageVector = Icons.Rounded.VolumeUp,
-                                    contentDescription = "Play reply",
-                                    tint = VaidyaTheme.colors.violet,
-                                    modifier = Modifier.size(18.dp),
-                                )
                             }
                         }
                     }
