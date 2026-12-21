@@ -8,7 +8,9 @@ import com.example.data.model.Lesson
 
 object VaidyaCurriculum {
 
-    val allPhrases: List<ClinicalPhrase> = phrasesStage1To2 + phrasesStage3To6 + phrasesExtendedClinical
+    val allPhrases: List<ClinicalPhrase> =
+        phrasesStage1To2 + phrasesStage3To6 + phrasesExtendedClinical +
+            phrasesStage1To2Gaps + phrasesStage3Gaps + phrasesStage4To6Gaps
 
     private val phraseById: Map<String, ClinicalPhrase> = allPhrases.associateBy { it.id }
 
@@ -208,7 +210,7 @@ object VaidyaCurriculum {
             lessons = listOf(
                 Lesson(
                     id = "s2_l1",
-                    lessonNumber = 5,
+                    lessonNumber = 7,
                     stageId = 2,
                     title = "Starting a Consultation",
                     subtitle = "Seat, opener & open listening",
@@ -251,7 +253,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s2_l2",
-                    lessonNumber = 6,
+                    lessonNumber = 10,
                     stageId = 2,
                     title = "Clarifying & Consent",
                     subtitle = "Ask slowly, repeat & point here",
@@ -294,7 +296,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s2_l3",
-                    lessonNumber = 7,
+                    lessonNumber = 11,
                     stageId = 2,
                     title = "Comfort & Checking In",
                     subtitle = "Water, relatives & teach-back",
@@ -346,7 +348,7 @@ object VaidyaCurriculum {
             lessons = listOf(
                 Lesson(
                     id = "s3_l1",
-                    lessonNumber = 8,
+                    lessonNumber = 13,
                     stageId = 3,
                     title = "Chief Complaint & Severity",
                     subtitle = "Scale, radiation & triggers",
@@ -389,7 +391,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l2",
-                    lessonNumber = 9,
+                    lessonNumber = 14,
                     stageId = 3,
                     title = "Pain Character & Onset",
                     subtitle = "Crushing vs sharp, sudden vs gradual",
@@ -432,7 +434,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l3",
-                    lessonNumber = 10,
+                    lessonNumber = 15,
                     stageId = 3,
                     title = "Fever & Respiratory",
                     subtitle = "Chills, cough, sputum & dyspnea",
@@ -475,7 +477,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l4",
-                    lessonNumber = 11,
+                    lessonNumber = 49,
                     stageId = 3,
                     title = "Cardiac Red Flags",
                     subtitle = "Palpitations, sweats & leg swelling",
@@ -518,7 +520,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l5",
-                    lessonNumber = 12,
+                    lessonNumber = 50,
                     stageId = 3,
                     title = "Neuro & Stroke Screening",
                     subtitle = "Weakness, seizures & neck stiffness",
@@ -561,7 +563,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l6",
-                    lessonNumber = 13,
+                    lessonNumber = 17,
                     stageId = 3,
                     title = "GI, Liver & Bleeding",
                     subtitle = "Stool changes, jaundice & GI bleed",
@@ -604,7 +606,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l7",
-                    lessonNumber = 14,
+                    lessonNumber = 18,
                     stageId = 3,
                     title = "Urinary, Diabetes & Exposure",
                     subtitle = "Dysuria, polyuria & travel history",
@@ -647,7 +649,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s3_l8",
-                    lessonNumber = 15,
+                    lessonNumber = 25,
                     stageId = 3,
                     title = "Meds, Allergies & Summary",
                     subtitle = "Safety screen, habits & teach-back",
@@ -699,7 +701,7 @@ object VaidyaCurriculum {
             lessons = listOf(
                 Lesson(
                     id = "s4_l1",
-                    lessonNumber = 16,
+                    lessonNumber = 26,
                     stageId = 4,
                     title = "Consent, Privacy & Vitals",
                     subtitle = "Curtain, BP cuff & reassuring pain check",
@@ -743,7 +745,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s4_l2",
-                    lessonNumber = 17,
+                    lessonNumber = 31,
                     stageId = 4,
                     title = "Chest & Abdominal Exam",
                     subtitle = "Deep breaths, breath-hold & relaxing abdomen",
@@ -787,7 +789,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s4_l3",
-                    lessonNumber = 18,
+                    lessonNumber = 32,
                     stageId = 4,
                     title = "Neuro & Limb Exam",
                     subtitle = "Grip strength & safe gait checks",
@@ -840,7 +842,7 @@ object VaidyaCurriculum {
             lessons = listOf(
                 Lesson(
                     id = "s5_l1",
-                    lessonNumber = 19,
+                    lessonNumber = 35,
                     stageId = 5,
                     title = "Investigations & Reports",
                     subtitle = "Blood test, X-ray, USG & pending updates",
@@ -884,7 +886,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s5_l2",
-                    lessonNumber = 20,
+                    lessonNumber = 39,
                     stageId = 5,
                     title = "Medicines, Follow-Up & Red Flags",
                     subtitle = "Timing, full course, hydration & warning signs",
@@ -937,7 +939,7 @@ object VaidyaCurriculum {
             lessons = listOf(
                 Lesson(
                     id = "s6_l1",
-                    lessonNumber = 21,
+                    lessonNumber = 46,
                     stageId = 6,
                     title = "Pediatrics Posting",
                     subtitle = "Feeding, lethargy & hydration screen",
@@ -981,7 +983,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s6_l2",
-                    lessonNumber = 22,
+                    lessonNumber = 47,
                     stageId = 6,
                     title = "Sensitive OBGYN & Pre-Op",
                     subtitle = "Privacy, LMP, pregnancy & NBM rules",
@@ -1025,7 +1027,7 @@ object VaidyaCurriculum {
                 ),
                 Lesson(
                     id = "s6_l3",
-                    lessonNumber = 23,
+                    lessonNumber = 45,
                     stageId = 6,
                     title = "Escalation & Empathy",
                     subtitle = "When unsure, escalate calmly & safely",
@@ -1069,7 +1071,17 @@ object VaidyaCurriculum {
                 ),
             ),
         ),
-    )
+    ).map { stage ->
+        val extra = when (stage.id) {
+            1 -> stage1ExtraLessons
+            2 -> stage2ExtraLessons
+            3 -> stage3ExtraLessons
+            4 -> stage4ExtraLessons
+            5 -> stage5ExtraLessons
+            else -> stage6ExtraLessons
+        }
+        stage.copy(lessons = (stage.lessons + extra).sortedBy { it.lessonNumber })
+    }
 
     val allLessons: List<Lesson> = stages.flatMap { it.lessons }
 
