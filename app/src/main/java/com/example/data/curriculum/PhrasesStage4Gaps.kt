@@ -165,7 +165,7 @@ val PhrasesStage4Gaps: List<ClinicalPhrase> = listOf(
         english = "Now cough forcefully.",
         patientReplies = listOf(
             PatientReply("खोकल्यावर छातीत दुखतं.", "Khoklyaavar chhaateet dukhtam.", "Coughing makes my chest hurt."),
-        ],
+        ),
         usageNote = "Offer a tissue before you ask. Patients hold back a cough when they have nothing to cough into.",
         wordBankDistractors = listOf("श्वास", "बोल", "हसा"),
     ),
