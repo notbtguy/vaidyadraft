@@ -107,7 +107,7 @@ val PhrasesStage5Gaps: List<ClinicalPhrase> = listOf(
         english = "Eat light, simple food. Less oily and spicy.",
         patientReplies = listOf(
             PatientReply("घरचंच जेवण चाललं का?", "Gharacham jevan chaallam kaa?", "Is home food alright?"),
-        ],
+        ),
         usageNote = "Use the food the patient already eats. Advice built on unfamiliar items is advice nobody follows.",
         wordBankDistractors = listOf("तळलेलं", "गोड", "जास्त"),
     ),
