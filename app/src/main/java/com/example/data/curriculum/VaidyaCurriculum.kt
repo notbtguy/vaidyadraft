@@ -1077,7 +1077,7 @@ object VaidyaCurriculum {
 
     fun getStage(id: Int): CurriculumStage? = stages.firstOrNull { it.id == id }
 
-    fun buildListenOptions(target: ClinicalPhrase): List<ClinicalPhrase> {
+    fun buildMeaningOptions(target: ClinicalPhrase): List<ClinicalPhrase> {
         val sameCategory = allPhrases.filter { it.id != target.id && it.category == target.category }
         val others = allPhrases.filter { it.id != target.id && it.category != target.category }
         val distractors = (sameCategory.shuffled() + others.shuffled()).take(3)
