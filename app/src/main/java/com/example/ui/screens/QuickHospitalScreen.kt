@@ -63,6 +63,7 @@ import com.example.data.curriculum.VaidyaCurriculum
 import com.example.data.local.PhraseReviewEntity
 import com.example.data.model.ClinicalPhrase
 import com.example.data.model.PhraseCategory
+import com.example.ui.components.AppFooter
 import com.example.ui.components.AudioWaveBars
 import com.example.ui.components.ChunkyCard
 import com.example.ui.components.VaidyaBadge
@@ -297,7 +298,8 @@ fun QuickHospitalScreen(
                         onToggleBookmark = { onToggleBookmark(phrase.id) },
                     )
                 }
-                item { Spacer(Modifier.height(16.dp)) }
+                item { Spacer(Modifier.height(4.dp)) }
+                item(key = "app_footer") { AppFooter() }
             }
         }
     }
